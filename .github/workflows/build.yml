@@ -30,7 +30,7 @@ jobs:
           unzip -q "$ZIP" -d project
 
       - name: Compilar
-        run: gradle -p project/maniqui build --stacktrace
+        run: gradle -p project/maniqui build
 
       - uses: actions/upload-artifact@v4
         with:
