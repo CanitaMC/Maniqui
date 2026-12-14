@@ -20,15 +20,12 @@ jobs:
         with:
           gradle-version: '8.8'
 
-      - name: Descomprimir ZIP
+      - name: Descomprimir y corregir
         run: |
           ZIP=$(find . -maxdepth 1 -name '*.zip' -print -quit)
-          if [ -z "$ZIP" ]; then
-            echo "Falta subir el ZIP"
-            exit 1
-          fi
           unzip -q "$ZIP" -d project
           sed -i 's/1\.5-SNAPSHOT/1.6-SNAPSHOT/' project/maniqui/build.gradle
+          sed -i 's/ArmorStandArmorModel/ArmorStandArmorEntityModel/g' project/maniqui/src/main/java/com/maniqui/ManiquiModel.java
 
       - name: Compilar
         run: gradle -p project/maniqui build
