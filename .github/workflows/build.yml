@@ -11,13 +11,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-       - uses: gradle/actions/setup-gradle@v4
-         with:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
           gradle-version: '8.8'
 
       - name: Descomprimir ZIP
         run: |
           ZIP=$(find . -maxdepth 1 -name '*.zip' -print -quit)
+          if [ -z "$ZIP" ]; then
+            echo "Falta subir el ZIP"
+            exit 1
+          fi
           unzip -q "$ZIP" -d project
           sed -i 's/1\.5-SNAPSHOT/1.6-SNAPSHOT/' project/maniqui/build.gradle
 
